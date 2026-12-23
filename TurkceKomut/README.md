@@ -1,6 +1,17 @@
 # Türkçe Komut İstemcisi (tr-komut) v2.0.0
 
+![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-v2.0.0-2563EB)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-4B5563)
+![Bağımlılık](https://img.shields.io/badge/ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-s%C4%B1f%C4%B1r%20(stdlib)-16A34A)
+![Lisans](https://img.shields.io/badge/lisans-MIT-0D9488)
+
 Windows, Linux ve macOS ortamlarında çalışan, harici paket bağımlılığı bulunmayan, modüler mimarili Türkçe etkileşimli komut istemcisi.
+
+> **Detaylı Dokümantasyon:** Tüm 44 komutun parametreleri, örnek senaryolar ve güvenlik detayları için [Güncel Türkçe Komut İstemcisi Kullanım Kılavuzu (PDF)](./G%C3%BCncel%20T%C3%BCrk%C3%A7e%20Komut%20%C4%B0stemcisi%20Kullan%C4%B1m%20K%C4%B1lavuzu%20tr-komut%20v2.0.0.pdf) dosyasını inceleyebilirsiniz.
+
+<!-- İsteğe bağlı: Canlı tavsiye kutusunun ekran görüntüsünü veya GIF'ini repo içine ekledikten sonra aşağıdaki satırı açabilirsiniz -->
+<!-- ![tr-komut v2.0.0 Önizleme](./docs/onizleme.png) -->
 
 ## V2.0 Özellikleri
 
@@ -16,6 +27,76 @@ Windows, Linux ve macOS ortamlarında çalışan, harici paket bağımlılığı
 - **Yeni V2.0 Otomasyon Komutları:** `yedekle`, `buyukler`, `degistir` (`--onizle`), `ozet`, `ag_kontrol`, `kim_dinliyor`, `gecmis`, `tekrar`.
 - **Güvenlik Korumaları:** `arsiv_ac` Zip Slip + Zip Bomb (512 MiB beyan ve akım sınırı), `degistir` ikili dosya reddi + atomik yazma, `indir` `http://`/`https://` şema ve zaman aşımı, `sis_calistir` (`shell=False`) ve `tekrar` özyineleme kilidi.
 
+## Kurulum ve Hızlı Başlangıç
+
+### Seçenek 1: Windows Kurulumsuz Tek Dosya (`.exe`)
+
+Python kurulu olmayan Windows 10/11 bilgisayarlarda doğrudan çalıştırmak için [Releases](https://github.com/Akdenizelectronic/turkce-komut-istemcisi/releases) sayfasından güncel `TurkceKomutBaslat.exe` dosyasını indirip çift tıklayabilir veya terminalden başlatabilirsiniz:
+
+```powershell
+.\TurkceKomutBaslat.exe
+```
+
+### Seçenek 2: Kaynak Koddan Çalıştırma (Windows / Linux / macOS)
+
+```bash
+git clone [https://github.com/Akdenizelectronic/turkce-komut-istemcisi.git](https://github.com/Akdenizelectronic/turkce-komut-istemcisi.git)
+cd turkce-komut-istemcisi
+
+# Windows
+python komut.py
+
+# Linux / macOS
+python3 komut.py
+```
+
+## Gereksinimler
+
+- Python **3.10 veya üzeri** (yalnızca kaynak koddan çalıştırırken)
+- Ek 3. parti Python paketi gerekmez (tamamen Python standart kütüphanesi kullanılır).
+- Tek dosya `.exe` derlemek için isteğe bağlı olarak `pyinstaller`.
+
+## Komut Özeti
+
+| Kategori | Komutlar (Türkçe takma adlar dahil) |
+| --- | --- |
+| **Dosya ve Klasör** | `liste [gizli]`, `git [geri\|klasor]`, `neredeyim`, `ac` (`aç`), `olustur_klasor` (`oluştur_klasör`), `olustur_dosya` (`oluştur_dosya`), `kopyala`, `tasi` (`taşı`), `sil [zorla]`, `yedekle`, `buyukler` (`büyükler`) |
+| **Metin ve Arama** | `oku`, `basi` (`başı`), `sonu`, `bul_dosya`, `icinde_ara` (`içinde_ara`), `sirala` (`sırala`), `benzersiz`, `say`, `dosya_turu` (`dosya_türü`), `coz_base64` (`çöz_base64`), `degistir` (`değiştir`, `--onizle`), `ozet` (`özet`) |
+| **Sistem, Ağ ve Oturum** | `gorevler` (`görevler`), `durdur`, `sistem_bilgi`, `disk_durumu`, `klasor_boyutu` (`klasör_boyutu`), `izin_ver`, `kimim`, `baglan` (`bağlan`), `yokla`, `ag_bilgi` (`ağ_bilgi`), `portlar`, `ag_kontrol` (`ağ_kontrol`), `kim_dinliyor`, `indir`, `ham_kabuk` (`kabuk`), `gecmis` (`geçmiş`), `tekrar` |
+| **Arşiv** | `sikistir` (`sıkıştır`), `arsiv_ac` (`arşiv_aç`) |
+| **Yardım ve Çıkış** | `yardim` (`yardım`, `help`, `?`), `cik` (`çık`, `cikis`, `çıkış`, `kapat`, `exit`, `quit`) |
+
+## Kullanım Örnekleri
+
+### Zincirleme ve Ham Kabuk
+
+```text
+tr-komut> neredeyim && !echo tamam
+tr-komut> olmayan_komut || !echo yedek_calisti
+tr-komut> !dir /b | findstr komut.py || !echo bulunamadi
+tr-komut> ham_kabuk
+[HAM] tr-komut> cd tr_komut
+[HAM] tr-komut> turkce
+```
+
+### Yeni V2.0 Otomasyon Komutları
+
+```text
+# Proje klasörünü tarih-saat damgalı zip olarak yedekle ve özetini gör
+tr-komut> yedekle tr_komut Yedekler && ozet Yedekler && buyukler Yedekler 5
+
+# Metin dosyasında önce önizleme yap, sonra atomik olarak değiştir
+tr-komut> degistir ayarlar.ini "http://" "https://" --onizle
+tr-komut> degistir ayarlar.ini "http://" "https://"
+
+# DNS/TCP gecikmesini ölç ve 8000 portunu dinleyen süreci listele
+tr-komut> ag_kontrol && kim_dinliyor 8000
+
+# Oturum geçmişini gör ve 2. komutu tekrar çalıştır
+tr-komut> gecmis 10
+tr-komut> tekrar 2
+```
+
 ## Klasör Yapısı
 
 ```text
@@ -28,39 +109,6 @@ tr_komut/
 ├── commands/            # dosya.py, metin.py, sistem.py, ag.py, arsiv.py
 └── ui/                  # console.py (AramaUI), repl.py (main)
 komut.py                 # İnce giriş noktası ve geriye dönük cephe
-```
-
-## Gereksinimler
-
-- Python **3.10 veya üzeri**
-- Ek 3. parti Python paketi gerekmez (yalnızca standart kütüphane kullanılır).
-- Tek dosya `.exe` derlemek için isteğe bağlı olarak `pyinstaller`.
-
-## Kullanım
-
-```bash
-python komut.py
-```
-
-### Komut Özeti
-
-| Kategori | Komutlar (Türkçe takma adlar dahil) |
-| --- | --- |
-| **Dosya ve Klasör** | `liste [gizli]`, `git [geri\|klasor]`, `neredeyim`, `ac` (`aç`), `olustur_klasor` (`oluştur_klasör`), `olustur_dosya` (`oluştur_dosya`), `kopyala`, `tasi` (`taşı`), `sil [zorla]`, `yedekle`, `buyukler` (`büyükler`) |
-| **Metin ve Arama** | `oku`, `basi` (`başı`), `sonu`, `bul_dosya`, `icinde_ara` (`içinde_ara`), `sirala` (`sırala`), `benzersiz`, `say`, `dosya_turu` (`dosya_türü`), `coz_base64` (`çöz_base64`), `degistir` (`değiştir`, `--onizle`), `ozet` (`özet`) |
-| **Sistem, Ağ ve Oturum** | `gorevler` (`görevler`), `durdur`, `sistem_bilgi`, `disk_durumu`, `klasor_boyutu` (`klasör_boyutu`), `izin_ver`, `kimim`, `baglan` (`bağlan`), `yokla`, `ag_bilgi` (`ağ_bilgi`), `portlar`, `ag_kontrol` (`ağ_kontrol`), `kim_dinliyor`, `indir`, `ham_kabuk` (`kabuk`), `gecmis` (`geçmiş`), `tekrar` |
-| **Arşiv** | `sikistir` (`sıkıştır`), `arsiv_ac` (`arşiv_aç`) |
-| **Yardım ve Çıkış** | `yardim` (`yardım`, `help`, `?`), `cik` (`çık`, `cikis`, `çıkış`, `kapat`, `exit`, `quit`) |
-
-### Zincirleme ve Ham Kabuk Örnekleri
-
-```text
-tr-komut> neredeyim && !echo tamam
-tr-komut> olmayan_komut || !echo yedek_calisti
-tr-komut> !dir /b | findstr komut.py || !echo bulunamadi
-tr-komut> ham_kabuk
-[HAM] tr-komut> cd tr_komut
-[HAM] tr-komut> turkce
 ```
 
 ## Testler
@@ -84,3 +132,7 @@ python -m PyInstaller --clean -y TurkceKomutBaslat.spec
 ```
 
 Derlenen dosya `dist/TurkceKomutBaslat.exe` konumunda oluşturulur (`upx=False`).
+
+## Lisans
+
+Bu proje **MIT Lisansı** ile lisanslanmıştır. Ayrıntılar için [LICENSE](./LICENSE) dosyasına bakabilirsiniz.

@@ -133,6 +133,24 @@ python -m PyInstaller --clean -y TurkceKomutBaslat.spec
 
 Derlenen dosya `dist/TurkceKomutBaslat.exe` konumunda oluşturulur (`upx=False`).
 
+## Görseller
+
+### Gerçek Zamanlı Tavsiye Kutusu (`b` ve `a` Filtreleme)
+![Canlı Tavsiye Kutusu - b](./gorseller/01-tavsiye-kutusu.png)
+![Canlı Tavsiye Kutusu - a](./gorseller/06-tavsiye-a.png)
+
+### V2.0 Otomasyon Komutları (`ozet`, `buyukler`, `degistir --onizle`)
+![Otomasyon Komutları](./gorseller/02-otomasyon.png)
+
+### Ağ ve Sistem Tanılama (`ag_kontrol`, `kim_dinliyor`)
+![Ağ ve Sistem Komutları](./gorseller/03-ag-sistem.png)
+
+### Komut Zincirleme ve Kalıcı `[HAM]` Kabuk Modu
+![Ham Kabuk ve Zincirleme](./gorseller/04-ham-kabuk.png)
+
+### Kategorili Komut Menüsü (`yardim`)
+![Yardım Menüsü](./gorseller/05-yardim.png)
+
 ## Lisans
 
 Bu proje **MIT Lisansı** ile lisanslanmıştır. Ayrıntılar için [LICENSE](./LICENSE) dosyasına bakabilirsiniz.

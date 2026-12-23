@@ -3,15 +3,14 @@
 ![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-v2.0.0-2563EB)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-4B5563)
-![Bağımlılık](https://img.shields.io/badge/ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-s%C4%B1f%C4%B1r%20(stdlib)-16A34A)
+![Bağımlılık](https://img.shields.io/badge/ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-s%C4%B1f%C4%B1r%20%28stdlib%29-16A34A)
 ![Lisans](https://img.shields.io/badge/lisans-MIT-0D9488)
 
 Windows, Linux ve macOS ortamlarında çalışan, harici paket bağımlılığı bulunmayan, modüler mimarili Türkçe etkileşimli komut istemcisi.
 
-> **Detaylı Dokümantasyon:** Tüm 44 komutun parametreleri, örnek senaryolar ve güvenlik detayları için [Güncel Türkçe Komut İstemcisi Kullanım Kılavuzu (PDF)](./G%C3%BCncel%20T%C3%BCrk%C3%A7e%20Komut%20%C4%B0stemcisi%20Kullan%C4%B1m%20K%C4%B1lavuzu%20tr-komut%20v2.0.0.pdf) dosyasını inceleyebilirsiniz.
+> **Detaylı Dokümantasyon:** Tüm 44 komutun parametreleri, örnek senaryolar ve güvenlik detayları için [Güncel Türkçe Komut İstemcisi Kullanım Kılavuzu (PDF)](./TurkceKomut/G%C3%BCncel%20T%C3%BCrk%C3%A7e%20Komut%20%C4%B0stemcisi%20Kullan%C4%B1m%20K%C4%B1lavuzu%20tr-komut%20v2.0.0.pdf) dosyasını inceleyebilirsiniz.
 
-<!-- İsteğe bağlı: Canlı tavsiye kutusunun ekran görüntüsünü veya GIF'ini repo içine ekledikten sonra aşağıdaki satırı açabilirsiniz -->
-<!-- ![tr-komut v2.0.0 Önizleme](./docs/onizleme.png) -->
+![tr-komut v2.0.0 Canlı Tavsiye Kutusu](./gorseller/01-tavsiye-kutusu.png)
 
 ## V2.0 Özellikleri
 
@@ -31,7 +30,7 @@ Windows, Linux ve macOS ortamlarında çalışan, harici paket bağımlılığı
 
 ### Seçenek 1: Windows Kurulumsuz Tek Dosya (`.exe`)
 
-Python kurulu olmayan Windows 10/11 bilgisayarlarda doğrudan çalıştırmak için [Releases](https://github.com/Akdenizelectronic/turkce-komut-istemcisi/releases) sayfasından güncel `TurkceKomutBaslat.exe` dosyasını indirip çift tıklayabilir veya terminalden başlatabilirsiniz:
+Python kurulu olmayan Windows 10/11 bilgisayarlarda doğrudan çalıştırmak için [TurkceKomutBaslat.exe](./TurkceKomut/dist/TurkceKomutBaslat.exe) dosyasını (veya [Releases](https://github.com/Akdenizelectronic/turkce-komut-istemcisi/releases) sayfasından güncel sürümü) indirip çift tıklayabilir ya da terminalden başlatabilirsiniz:
 
 ```powershell
 .\TurkceKomutBaslat.exe
@@ -41,7 +40,7 @@ Python kurulu olmayan Windows 10/11 bilgisayarlarda doğrudan çalıştırmak i�
 
 ```bash
 git clone [https://github.com/Akdenizelectronic/turkce-komut-istemcisi.git](https://github.com/Akdenizelectronic/turkce-komut-istemcisi.git)
-cd turkce-komut-istemcisi
+cd turkce-komut-istemcisi/TurkceKomut
 
 # Windows
 python komut.py
@@ -97,21 +96,50 @@ tr-komut> gecmis 10
 tr-komut> tekrar 2
 ```
 
+## Görseller
+
+### Gerçek Zamanlı Tavsiye Kutusu (`a` Filtreleme)
+![Canlı Tavsiye Kutusu - a](./gorseller/06-tavsiye-a.png)
+
+### V2.0 Otomasyon Komutları (`ozet`, `buyukler`, `degistir --onizle`)
+![Otomasyon Komutları](./gorseller/02-otomasyon.png)
+
+### Ağ ve Sistem Tanılama (`ag_kontrol`, `kim_dinliyor`)
+![Ağ ve Sistem Komutları](./gorseller/03-ag-sistem.png)
+
+### Komut Zincirleme ve Kalıcı `[HAM]` Kabuk Modu
+![Ham Kabuk ve Zincirleme](./gorseller/04-ham-kabuk.png)
+
+### Kategorili Komut Menüsü (`yardim`)
+![Yardım Menüsü](./gorseller/05-yardim.png)
+
 ## Klasör Yapısı
 
 ```text
-tr_komut/
-├── __init__.py          # Paket sürümü (2.0.0)
-├── core/                # text.py, registry.py, engine.py
-├── i18n/                # tr.py (tek kaynaklı komut kataloğu ve takma adlar)
-├── parser/              # lexer.py (&&, ||, ;, tırnak ve bitişik komut ayrıştırıcı)
-├── platform/            # win32.py, posix.py, process.py
-├── commands/            # dosya.py, metin.py, sistem.py, ag.py, arsiv.py
-└── ui/                  # console.py (AramaUI), repl.py (main)
-komut.py                 # İnce giriş noktası ve geriye dönük cephe
+TurkceKomut/
+├── tr_komut/
+│   ├── __init__.py          # Paket sürümü (2.0.0)
+│   ├── core/                # text.py, registry.py, engine.py
+│   ├── i18n/                # tr.py (tek kaynaklı komut kataloğu ve takma adlar)
+│   ├── parser/              # lexer.py (&&, ||, ;, tırnak ve bitişik komut ayrıştırıcı)
+│   ├── platform/            # win32.py, posix.py, process.py
+│   ├── commands/            # dosya.py, metin.py, sistem.py, ag.py, arsiv.py
+│   └── ui/                  # console.py (AramaUI), repl.py (main)
+├── dist/
+│   └── TurkceKomutBaslat.exe
+├── Güncel Türkçe Komut İstemcisi Kullanım Kılavuzu tr-komut v2.0.0.pdf
+├── komut.py                 # İnce giriş noktası ve geriye dönük cephe
+├── test_birim.py            # Birim testleri (63 test)
+├── test_komutlar.py         # Uçtan uca entegrasyon testi
+└── TurkceKomutBaslat.spec   # PyInstaller yapılandırması
+gorseller/                   # README ekran görüntüleri
+LICENSE                      # MIT Lisansı
+README.md                    # Proje ana sayfası
 ```
 
 ## Testler
+
+Aşağıdaki komutları `TurkceKomut` klasörü içinden çalıştırın.
 
 Birim testlerini çalıştırmak için:
 
@@ -127,29 +155,13 @@ python test_komutlar.py
 
 ## Tek Dosya `.exe` Derleme (PyInstaller)
 
+`TurkceKomut` klasörü içinden:
+
 ```bash
 python -m PyInstaller --clean -y TurkceKomutBaslat.spec
 ```
 
 Derlenen dosya `dist/TurkceKomutBaslat.exe` konumunda oluşturulur (`upx=False`).
-
-## Görseller
-
-### Gerçek Zamanlı Tavsiye Kutusu (`b` ve `a` Filtreleme)
-![Canlı Tavsiye Kutusu - b](./gorseller/01-tavsiye-kutusu.png)
-![Canlı Tavsiye Kutusu - a](./gorseller/06-tavsiye-a.png)
-
-### V2.0 Otomasyon Komutları (`ozet`, `buyukler`, `degistir --onizle`)
-![Otomasyon Komutları](./gorseller/02-otomasyon.png)
-
-### Ağ ve Sistem Tanılama (`ag_kontrol`, `kim_dinliyor`)
-![Ağ ve Sistem Komutları](./gorseller/03-ag-sistem.png)
-
-### Komut Zincirleme ve Kalıcı `[HAM]` Kabuk Modu
-![Ham Kabuk ve Zincirleme](./gorseller/04-ham-kabuk.png)
-
-### Kategorili Komut Menüsü (`yardim`)
-![Yardım Menüsü](./gorseller/05-yardim.png)
 
 ## Lisans
 

@@ -1,65 +1,138 @@
-# Türkçe Komut İstemcisi (`tr-komut`)
+# Türkçe Komut İstemcisi (tr-komut) v2.0.0
 
-[🇹🇷 Türkçe](#türkçe) | [🇬🇧 English](#english)
+![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-v2.0.0-2563EB)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-4B5563)
+![Bağımlılık](https://img.shields.io/badge/ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-s%C4%B1f%C4%B1r%20(stdlib)-16A34A)
+![Lisans](https://img.shields.io/badge/lisans-MIT-0D9488)
 
----
+Windows, Linux ve macOS ortamlarında çalışan, harici paket bağımlılığı bulunmayan, modüler mimarili Türkçe etkileşimli komut istemcisi.
 
-## Türkçe
+> **Detaylı Dokümantasyon:** Tüm 44 komutun parametreleri, örnek senaryolar ve güvenlik detayları için [Güncel Türkçe Komut İstemcisi Kullanım Kılavuzu (PDF)](./G%C3%BCncel%20T%C3%BCrk%C3%A7e%20Komut%20%C4%B0stemcisi%20Kullan%C4%B1m%20K%C4%B1lavuzu%20tr-komut%20v2.0.0.pdf) dosyasını inceleyebilirsiniz.
 
-**Türkçe Komut İstemcisi**, komut satırı işlemlerini Türkçe komutlarla hızlı ve pratik biçimde gerçekleştirmek için geliştirilmiş etkileşimli bir komut satırı aracıdır. Windows üzerinde ek kurulum gerektirmeden çalışan taşınabilir `.exe` sürümüyle veya doğrudan Python üzerinden kullanılabilir.
+<!-- İsteğe bağlı: Canlı tavsiye kutusunun ekran görüntüsünü veya GIF'ini repo içine ekledikten sonra aşağıdaki satırı açabilirsiniz -->
+<!-- ![tr-komut v2.0.0 Önizleme](./docs/onizleme.png) -->
 
-### Öne Çıkan Özellikler
-- **Taşınabilir Kullanım:** `TurkceKomutBaslat.exe` ile Python veya ek paket kurulumu gerektirmeden doğrudan çalışır.
-- **Türkçe Komut Sözlüğü:** Dosya, klasör, metin işleme, sistem, ağ ve arşiv işlemleri için sade Türkçe komutlar sunar.
-- **Boşluklu Yol Desteği:** Çift tırnak (`"..."`) içindeki dosya ve klasör yollarını güvenli biçimde ayrıştırır.
+## V2.0 Özellikleri
 
-### Kurulum ve Çalıştırma
-- **Taşınabilir Uygulama (Windows):** `TurkceKomut/dist/TurkceKomutBaslat.exe` dosyasına çift tıklayarak doğrudan `tr-komut>` satırını açabilirsiniz.
-- **Kaynak Koddan Çalıştırma (Python 3):**
-  ```bash
-  python TurkceKomut/komut.py
-  Kategori,Komutlar
-Dosya ve Klasör,"liste, git, neredeyim, ac, olustur_klasor, olustur_dosya, kopyala, tasi, sil"
-Metin ve Arama,"oku, basi, sonu, bul_dosya, icinde_ara, sirala, benzersiz, say, dosya_turu, coz_base64"
-Sistem ve Süreç,"kimim, sistem_bilgi, disk_durumu, klasor_boyutu, gorevler, durdur, izin_ver"
-Ağ ve Bağlantı,"ag_bilgi, yokla, portlar, baglan, indir"
-Arşivleme,"sikistir, arsiv_ac"
-Oturum,"yardim, cik, cikis, çıkış"
-tr-komut> liste
-tr-komut> olustur_klasor Proje
-tr-komut> git Proje
-tr-komut> olustur_dosya notlar.txt
-tr-komut> bul_dosya isim "*.txt"
-tr-komut> sikistir yedek.zip notlar.txt
-Lisans
-Bu proje MIT Lisansı ile lisanslanmıştır.
-English
-Türkçe Komut İstemcisi (tr-komut) is an interactive command-line client that lets you perform everyday shell operations using Turkish commands. It can be run directly via Python or as a standalone portable Windows .exe without requiring Python or third-party packages.
+- **Modüler Paket Mimarisi (`tr_komut/`):** Tek yönlü bağımlılık grafiği (`core/text` & `i18n` -> `core/registry` -> `parser` & `platform` -> `commands` -> `core/engine` -> `ui`), V3.0 çoklu dil genişlemesine hazır `i18n/` katmanı.
+- **Çapraz Platform Gerçek Zamanlı Tavsiye Kutusu:**
+  - **Windows:** `msvcrt` + 64-bit `ctypes` Windows Console API (`WriteConsoleW` / `ReadConsoleOutputW` / `WriteConsoleOutputW`) ile ekran geçmişini koruyan canlı öneri kutusu.
+  - **Linux / macOS:** Standart `termios`/`tty`/`select` + ANSI (`\x1b7`/`\x1b8`/`\x1b[J`) ile çok baytlı UTF-8 uyumlu canlı öneri kutusu, garantili terminal restorasyonu ve non-TTY ortamlarda otomatik `input()`/`readline` geri dönüşü.
+- **Türkçe Karakter ve Takma Ad Desteği:** Türkçe `i/İ`, `ı/I` uyumlu `tr_lower()`, UTF-8/CP857/CP1254 alt süreç çıktı çözümlemesi ve tüm Türkçe karakterli takma adlar (`aç`, `taşı`, `büyükler`, `değiştir`, `özet`, `ağ_kontrol`, `geçmiş`, `sıkıştır`, `arşiv_aç`, `çık`, `çıkış`, `yardım` vb.).
+- **Ham Kabuk Modu ve Gelişmiş Zincirleme:**
+  - `&&` (önceki başarılıysa), `||` (önceki başarısızsa) ve `;` (sıralı) zincirleme.
+  - Tek satırlık ham kabuk öneki: `!<sistem_komutu>` (tek `|` boruları işletim sistemi kabuğunda korunur, ör. `!dir /b | findstr py || !echo yok`).
+  - Kalıcı ham kabuk modu: `ham_kabuk` (takma ad `kabuk`) ile `[HAM] tr-komut>` moduna geçiş, `cd` dizin senkronizasyonu ve `turkce` / `ham_kapat` / `cik` ile Türkçe moda dönüş.
+- **Yeni V2.0 Otomasyon Komutları:** `yedekle`, `buyukler`, `degistir` (`--onizle`), `ozet`, `ag_kontrol`, `kim_dinliyor`, `gecmis`, `tekrar`.
+- **Güvenlik Korumaları:** `arsiv_ac` Zip Slip + Zip Bomb (512 MiB beyan ve akım sınırı), `degistir` ikili dosya reddi + atomik yazma, `indir` `http://`/`https://` şema ve zaman aşımı, `sis_calistir` (`shell=False`) ve `tekrar` özyineleme kilidi.
 
-Key Features
-Portable Execution: Runs out of the box on Windows via TurkceKomutBaslat.exe with zero dependencies.
+## Kurulum ve Hızlı Başlangıç
 
-Turkish Command Set: Covers file/folder management, text processing, system diagnostics, networking, and ZIP archiving.
+### Seçenek 1: Windows Kurulumsuz Tek Dosya (`.exe`)
 
-Quoted Path Support: Safely parses file and folder paths containing spaces when wrapped in double quotes ("...").
+Python kurulu olmayan Windows 10/11 bilgisayarlarda doğrudan çalıştırmak için [Releases](https://github.com/Akdenizelectronic/turkce-komut-istemcisi/releases) sayfasından güncel `TurkceKomutBaslat.exe` dosyasını indirip çift tıklayabilir veya terminalden başlatabilirsiniz:
 
-Getting Started
-Portable Executable (Windows): Double-click TurkceKomut/dist/TurkceKomutBaslat.exe to launch the interactive tr-komut> prompt.
+```powershell
+.\TurkceKomutBaslat.exe
+```
 
-From Source (Python 3):
-python TurkceKomut/komut.py
-Category,Commands
-Files & Folders,"liste, git, neredeyim, ac, olustur_klasor, olustur_dosya, kopyala, tasi, sil"
-Text & Search,"oku, basi, sonu, bul_dosya, icinde_ara, sirala, benzersiz, say, dosya_turu, coz_base64"
-System & Processes,"kimim, sistem_bilgi, disk_durumu, klasor_boyutu, gorevler, durdur, izin_ver"
-Network,"ag_bilgi, yokla, portlar, baglan, indir"
-Archiving,"sikistir, arsiv_ac"
-Session,"yardim, cik, cikis, çıkış"
-tr-komut> liste
-tr-komut> olustur_klasor Project
-tr-komut> git Project
-tr-komut> olustur_dosya notes.txt
-tr-komut> bul_dosya isim "*.txt"
-tr-komut> sikistir backup.zip notes.txt
-License
-This project is licensed under the MIT License.
+### Seçenek 2: Kaynak Koddan Çalıştırma (Windows / Linux / macOS)
+
+```bash
+git clone [https://github.com/Akdenizelectronic/turkce-komut-istemcisi.git](https://github.com/Akdenizelectronic/turkce-komut-istemcisi.git)
+cd turkce-komut-istemcisi
+
+# Windows
+python komut.py
+
+# Linux / macOS
+python3 komut.py
+```
+
+## Gereksinimler
+
+- Python **3.10 veya üzeri** (yalnızca kaynak koddan çalıştırırken)
+- Ek 3. parti Python paketi gerekmez (tamamen Python standart kütüphanesi kullanılır).
+- Tek dosya `.exe` derlemek için isteğe bağlı olarak `pyinstaller`.
+
+## Komut Özeti
+
+| Kategori | Komutlar (Türkçe takma adlar dahil) |
+| --- | --- |
+| **Dosya ve Klasör** | `liste [gizli]`, `git [geri\|klasor]`, `neredeyim`, `ac` (`aç`), `olustur_klasor` (`oluştur_klasör`), `olustur_dosya` (`oluştur_dosya`), `kopyala`, `tasi` (`taşı`), `sil [zorla]`, `yedekle`, `buyukler` (`büyükler`) |
+| **Metin ve Arama** | `oku`, `basi` (`başı`), `sonu`, `bul_dosya`, `icinde_ara` (`içinde_ara`), `sirala` (`sırala`), `benzersiz`, `say`, `dosya_turu` (`dosya_türü`), `coz_base64` (`çöz_base64`), `degistir` (`değiştir`, `--onizle`), `ozet` (`özet`) |
+| **Sistem, Ağ ve Oturum** | `gorevler` (`görevler`), `durdur`, `sistem_bilgi`, `disk_durumu`, `klasor_boyutu` (`klasör_boyutu`), `izin_ver`, `kimim`, `baglan` (`bağlan`), `yokla`, `ag_bilgi` (`ağ_bilgi`), `portlar`, `ag_kontrol` (`ağ_kontrol`), `kim_dinliyor`, `indir`, `ham_kabuk` (`kabuk`), `gecmis` (`geçmiş`), `tekrar` |
+| **Arşiv** | `sikistir` (`sıkıştır`), `arsiv_ac` (`arşiv_aç`) |
+| **Yardım ve Çıkış** | `yardim` (`yardım`, `help`, `?`), `cik` (`çık`, `cikis`, `çıkış`, `kapat`, `exit`, `quit`) |
+
+## Kullanım Örnekleri
+
+### Zincirleme ve Ham Kabuk
+
+```text
+tr-komut> neredeyim && !echo tamam
+tr-komut> olmayan_komut || !echo yedek_calisti
+tr-komut> !dir /b | findstr komut.py || !echo bulunamadi
+tr-komut> ham_kabuk
+[HAM] tr-komut> cd tr_komut
+[HAM] tr-komut> turkce
+```
+
+### Yeni V2.0 Otomasyon Komutları
+
+```text
+# Proje klasörünü tarih-saat damgalı zip olarak yedekle ve özetini gör
+tr-komut> yedekle tr_komut Yedekler && ozet Yedekler && buyukler Yedekler 5
+
+# Metin dosyasında önce önizleme yap, sonra atomik olarak değiştir
+tr-komut> degistir ayarlar.ini "http://" "https://" --onizle
+tr-komut> degistir ayarlar.ini "http://" "https://"
+
+# DNS/TCP gecikmesini ölç ve 8000 portunu dinleyen süreci listele
+tr-komut> ag_kontrol && kim_dinliyor 8000
+
+# Oturum geçmişini gör ve 2. komutu tekrar çalıştır
+tr-komut> gecmis 10
+tr-komut> tekrar 2
+```
+
+## Klasör Yapısı
+
+```text
+tr_komut/
+├── __init__.py          # Paket sürümü (2.0.0)
+├── core/                # text.py, registry.py, engine.py
+├── i18n/                # tr.py (tek kaynaklı komut kataloğu ve takma adlar)
+├── parser/              # lexer.py (&&, ||, ;, tırnak ve bitişik komut ayrıştırıcı)
+├── platform/            # win32.py, posix.py, process.py
+├── commands/            # dosya.py, metin.py, sistem.py, ag.py, arsiv.py
+└── ui/                  # console.py (AramaUI), repl.py (main)
+komut.py                 # İnce giriş noktası ve geriye dönük cephe
+```
+
+## Testler
+
+Birim testlerini çalıştırmak için:
+
+```bash
+python -m unittest test_birim -v
+```
+
+Geçici klasörde uçtan uca entegrasyon testlerini çalıştırıp otomatik temizlemek için:
+
+```bash
+python test_komutlar.py
+```
+
+## Tek Dosya `.exe` Derleme (PyInstaller)
+
+```bash
+python -m PyInstaller --clean -y TurkceKomutBaslat.spec
+```
+
+Derlenen dosya `dist/TurkceKomutBaslat.exe` konumunda oluşturulur (`upx=False`).
+
+## Lisans
+
+Bu proje **MIT Lisansı** ile lisanslanmıştır. Ayrıntılar için [LICENSE](./LICENSE) dosyasına bakabilirsiniz.
